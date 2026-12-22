@@ -14,6 +14,8 @@ const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tagLabel = (t) => (!t ? '' : t === 'rpg' ? 'RPG' : t.charAt(0).toUpperCase() + t.slice(1));
 const fmt = (n) => Number(n).toLocaleString('en-US');
+// Line icons come from the inline sprite in index.html; every glyph is an <svg class="icon">.
+const ic = (n, extra = '') => `<svg class="icon${extra ? ' ' + extra : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 
 const SORTS = {
   popular: (a, b) => b.rc - a.rc || b.r - a.r || a.n.localeCompare(b.n),
@@ -44,7 +46,7 @@ const el = {
   featured: $('featuredCard'), grid: $('grid'), gridTitle: $('gridTitle'), count: $('count'), empty: $('empty'),
   recent: $('recent'), favs: $('favs'), total: $('gameTotal'),
   player: $('player'), playerTitle: $('playerTitle'), playerMeta: $('playerMeta'), favBtn: $('favBtn'),
-  fsBtn: $('fsBtn'), closePlayer: $('closePlayer'), openTab: $('openTab'), stage: $('stage'),
+  fsBtn: $('fsBtn'), fsIcon: $('fsIcon'), fsLabel: $('fsLabel'), closePlayer: $('closePlayer'), openTab: $('openTab'), stage: $('stage'),
   interstitial: $('interstitial'), skipText: $('skipText'), skipBtn: $('skipBtn'),
 };
 
@@ -127,7 +129,7 @@ function buildChips() {
   const quick = PERKS.filter((p) => names.some((n) => n.includes(p)))
     .sort((a, b) => a.localeCompare(b));
   el.chips.innerHTML = quick.map((q) => `<button type="button" class="chip" data-q="${esc(q)}">${esc(tagLabel(q))}</button>`).join('')
-    + '<button type="button" class="chip random" data-random>🎲 Surprise me</button>';
+    + `<button type="button" class="chip random" data-random>${ic('shuffle')} Surprise me</button>`;
 }
 
 function filtered() {
@@ -151,17 +153,16 @@ function renderFeatured() {
   const g = pool[Math.floor(Math.random() * pool.length)] || [...state.all].sort(SORTS.popular)[0];
   if (!g) return;
   el.featured.innerHTML = `
-    <p class="fc-label">Featured game · top rated by players</p>
+    <p class="fc-label">Featured game · top rated</p>
     <div class="fc-thumb">${thumb(g) ? `<img src="${thumb(g)}" alt="${esc(g.n)}" width="480" height="300" decoding="async">` : ''}</div>
     <div class="fc-body">
       <h3>${esc(g.n)}</h3>
       <div class="fc-meta">
-        <span class="star">${g.rc ? `★ ${g.r.toFixed(1)}` : '☆ No votes yet'}</span>
-        ${g.rc ? `<span>${fmt(g.rc)} votes</span>` : ''}
+        ${g.rc ? `<span class="star" title="${g.r.toFixed(1)} average from ${fmt(g.rc)} votes">${ic('star', 'icon-fill')} ${g.r.toFixed(1)}</span><span>${fmt(g.rc)} votes</span>` : '<span class="star">No votes yet</span>'}
         <span>${esc(g.t.slice(0, 3).map(tagLabel).join(', '))}</span>
       </div>
       <p>${esc(g.d)}</p>
-      <button type="button" class="btn-play" data-play="${esc(g.u)}">▶ Play now</button>
+      <button type="button" class="btn-play" data-play="${esc(g.u)}">${ic('play', 'icon-fill')} Play now</button>
     </div>`;
 }
 
@@ -169,19 +170,19 @@ function renderFeatured() {
 
 function tileHtml(g) {
   const fav = state.favs.has(g.u);
-  const rating = g.rc ? `★ ${g.r.toFixed(1)}` : '☆';
+  const rating = g.rc ? `${ic('star', 'icon-fill')} ${g.r.toFixed(1)}` : 'No rating';
   const ratingTitle = g.rc ? `${g.r.toFixed(1)} average from ${fmt(g.rc)} votes` : 'No votes yet';
   return `<article class="tile">
     <button type="button" class="tile-play" data-play="${esc(g.u)}" aria-label="Play ${esc(g.n)}">
       <span class="tile-thumb">
         ${thumb(g) ? `<img src="${thumb(g)}" alt="" width="300" height="300" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
         ${g.new ? '<span class="badge">New</span>' : ''}${g.bad ? '<span class="badge warn" title="Players reported this game can be glitchy">Buggy</span>' : ''}
-        <span class="tile-go" aria-hidden="true">▶</span>
+        <span class="tile-go" aria-hidden="true">${ic('play', 'icon-fill')}</span>
       </span>
       <span class="tile-name">${esc(g.n)}</span>
       <span class="tile-meta"><span class="star" title="${ratingTitle}">${rating}</span><span class="tag">${esc(tagLabel(g.t[0] || ''))}</span></span>
     </button>
-    <button type="button" class="tile-fav" data-fav="${esc(g.u)}" aria-pressed="${fav}" aria-label="${fav ? 'Remove' : 'Add'} ${esc(g.n)} ${fav ? 'from' : 'to'} favorites">${fav ? '♥' : '♡'}</button>
+    <button type="button" class="tile-fav" data-fav="${esc(g.u)}" aria-pressed="${fav}" aria-label="${fav ? 'Remove' : 'Add'} ${esc(g.n)} ${fav ? 'from' : 'to'} favorites">${ic('heart')}</button>
   </article>`;
 }
 
@@ -213,7 +214,7 @@ function miniList(slugs) {
   return '<div class="mini-list">' + items.map((g) =>
     `<button type="button" class="mini-row" data-play="${esc(g.u)}">
       ${thumb(g) ? `<img src="${thumb(g)}" alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
-      <span><b>${esc(g.n)}</b><small>${esc(tagLabel(g.t[0] || ''))}${g.rc ? ` · ★ ${g.r.toFixed(1)}` : ''}</small></span>
+      <span><b>${esc(g.n)}</b><small>${esc(tagLabel(g.t[0] || ''))}${g.rc ? ` · ${g.r.toFixed(1)}` : ''}</small></span>
     </button>`).join('') + '</div>';
 }
 
@@ -222,7 +223,7 @@ function renderRecent() {
     el.recent.innerHTML = '<p class="muted">Games you play show up here.</p>';
     return;
   }
-  el.recent.innerHTML = '<div class="panel-head" style="margin-bottom:6px"><span></span><button type="button" class="panel-clear" data-clear="recent">Clear</button></div>' + miniList(state.recent);
+  el.recent.innerHTML = '<div class="panel-head"><span></span><button type="button" class="panel-clear" data-clear="recent">Clear</button></div>' + miniList(state.recent);
 }
 
 function renderFavs() {
@@ -231,7 +232,7 @@ function renderFavs() {
     el.favs.innerHTML = '<p class="muted">Tap the heart on any game to save it here.</p>';
     return;
   }
-  el.favs.innerHTML = '<div class="panel-head" style="margin-bottom:6px"><span></span><button type="button" class="panel-clear" data-clear="favs">Clear all</button></div>' + miniList(slugs);
+  el.favs.innerHTML = '<div class="panel-head"><span></span><button type="button" class="panel-clear" data-clear="favs">Clear all</button></div>' + miniList(slugs);
 }
 
 function syncFavUi(slug) {
@@ -240,12 +241,11 @@ function syncFavUi(slug) {
     if (btn.dataset.fav !== slug) return;
     const g = state.bySlug.get(slug);
     btn.setAttribute('aria-pressed', String(on));
-    btn.textContent = on ? '♥' : '♡';
     if (g) btn.setAttribute('aria-label', `${on ? 'Remove' : 'Add'} ${g.n} ${on ? 'from' : 'to'} favorites`);
   });
   if (state.current && state.current.u === slug) {
     el.favBtn.setAttribute('aria-pressed', String(on));
-    el.favBtn.firstChild.nodeValue = on ? '♥ ' : '♡ ';
+    el.favBtn.title = on ? 'Remove from favorites' : 'Add to favorites';
   }
 }
 
@@ -308,7 +308,7 @@ function cancelPending() {
 function openPlayer(g, { pushHash = true } = {}) {
   state.current = g;
   el.playerTitle.textContent = g.n;
-  const bits = [g.rc ? `★ ${g.r.toFixed(1)} from ${fmt(g.rc)} votes` : 'No votes yet', g.t.map(tagLabel).join(', ')];
+  const bits = [g.rc ? `${g.r.toFixed(1)} from ${fmt(g.rc)} votes` : 'No votes yet', g.t.map(tagLabel).join(', ')];
   if (g.c) bits.push(g.c);
   el.playerMeta.textContent = bits.filter(Boolean).join(' · ');
   el.playerMeta.title = g.c || '';
@@ -345,7 +345,9 @@ el.player.addEventListener('close', () => {
 
 function updateFsLabel() {
   const on = document.fullscreenElement === el.player || document.webkitFullscreenElement === el.player;
-  el.fsBtn.textContent = on ? '⛶ Exit fullscreen' : '⛶ Fullscreen';
+  el.fsLabel.textContent = on ? 'Exit fullscreen' : 'Fullscreen';
+  const use = el.fsIcon && el.fsIcon.querySelector('use');
+  if (use) use.setAttribute('href', on ? '#i-minimize' : '#i-maximize');
 }
 
 function toggleFullscreen() {
