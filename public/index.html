@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Play 726 free unblocked games online — Slope, Drive Mad, 2048, Cuphead, Retro Bowl and more. No downloads, no installs, works in your browser.">
+<title>Unblocked Arcade — 726 Free Games, No Downloads</title>
+<!-- Google Search Console ownership verification -->
+<meta name="google-site-verification" content="hj9s16QhZEJeEm_FOpo8KA4PTx0bd-Nx94W6nWmlv9o">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<a class="skip" href="#grid">Skip to games</a>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Unblocked Arcade home"><span class="logo" aria-hidden="true">🕹️</span><span class="brand-text">Unblocked<b>Arcade</b></span></a>
+  <nav class="topnav" id="cats" aria-label="Categories"></nav>
+  <span class="online"><i aria-hidden="true"></i><b id="gameTotal">726</b> games, 100% free</span>
+</header>
+
+<!-- AD: Leaderboard — Adsterra 728×90 (desktop) / 320×50 (phone). Labels are kept visible; the ad code below is Adsterra's own. -->
+<div class="ad ad-leader" role="complementary" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-holder only-wide">
+    <script>
+      atOptions = { 'key' : '8bde2cf21d6e0f0caea2472460340872', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/8bde2cf21d6e0f0caea2472460340872"></script>
+  </div>
+  <div class="ad-holder only-narrow">
+    <script>
+      atOptions = { 'key' : 'c035a0aa05de5dfd892f82e9fa1e25af', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/c035a0aa05de5dfd892f82e9fa1e25af"></script>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">No downloads. No installs. Just press play.</p>
+    <h1>726 browser games,<br>zero installs.</h1>
+    <p class="lede">From Slope and Drive Mad to 2048 and Cuphead — tap a game and it opens right here, inside this page.</p>
+    <div class="search-row">
+      <input id="search" type="search" placeholder="Search 726 games… e.g. slope, cuphead" aria-label="Search games" autocomplete="off">
+      <select id="sort" aria-label="Sort games">
+        <option value="popular">Most played</option>
+        <option value="rating">Top rated</option>
+        <option value="new">Newest</option>
+        <option value="az">A – Z</option>
+      </select>
+    </div>
+    <div class="chips" id="chips" aria-label="Popular searches"></div>
+  </div>
+  <div class="hero-card" id="featuredCard"></div>
+</section>
+
+<div class="layout">
+  <main>
+    <div class="section-head"><h2 id="gridTitle">All games</h2><span id="count"></span></div>
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p class="empty" id="empty" hidden></p>
+
+    <!-- AD: In-feed — Adsterra 468×60 -->
+    <div class="ad ad-infeed" role="complementary" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-holder">
+        <script>
+          atOptions = { 'key' : '015e6dda85e4276d8c357b74eb283369', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/015e6dda85e4276d8c357b74eb283369"></script>
+      </div>
+    </div>
+
+    <section class="how">
+      <h2>Why Unblocked Arcade?</h2>
+      <div class="how-grid">
+        <article><span aria-hidden="true">⚡</span><h3>Instant play</h3><p>Every game opens in a frame on this page. No downloads and no sign-up.</p></article>
+        <article><span aria-hidden="true">🆓</span><h3>100% free</h3><p>Ads on this page pay the bills, so playing costs you nothing.</p></article>
+        <article><span aria-hidden="true">📱</span><h3>Any device</h3><p>Keyboard, mouse or touch. Play on a Chromebook, phone, tablet or desktop.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <aside class="sidebar">
+    <!-- AD: Sidebar — Adsterra 300×250 -->
+    <div class="ad ad-side" role="complementary" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-holder">
+        <script>
+          atOptions = { 'key' : '20482e380089788517bfd50c7d856cd4', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/20482e380089788517bfd50c7d856cd4"></script>
+      </div>
+    </div>
+    <div class="panel"><h3>Recently played</h3><div id="recent"><p class="muted">Games you play show up here.</p></div></div>
+    <div class="panel"><h3>Favorites</h3><div id="favs"><p class="muted">Tap the heart on any game to save it here.</p></div></div>
+    <!-- AD: Sidebar sticky — Adsterra 160×600 (centered in the 300px column) -->
+    <div class="ad ad-side sticky" role="complementary" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-holder">
+        <script>
+          atOptions = { 'key' : '73af5484bbbb7eaa1c2197b88c6e3d75', 'format' : 'iframe', 'height' : 600, 'width' : 160, 'params' : {} };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/73af5484bbbb7eaa1c2197b88c6e3d75"></script>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div><strong>🕹️ Unblocked Arcade</strong><p>Free browser games for everyone.</p></div>
+  <nav><a href="#grid">Games</a><a href="#" onclick="return false">About</a><a href="#" onclick="return false">Privacy Policy</a><a href="#" onclick="return false">DMCA</a><a href="#" onclick="return false">Contact</a></nav>
+  <small>© 2026 Unblocked Arcade. Ads on this page keep the games free. Game catalog, thumbnails and game hosting come from UBGHyper's public unblocked-games project on GitHub.</small>
+</footer>
+
+<!-- Game player -->
+<dialog id="player" aria-label="Game player">
+  <div class="player-head">
+    <div class="player-title"><h2 id="playerTitle"></h2><p id="playerMeta"></p></div>
+    <div class="player-actions">
+      <button id="favBtn" type="button" aria-pressed="false" title="Add to favorites">♡ <span>Favorite</span></button>
+      <a id="openTab" class="btn-ghost" target="_blank" rel="noopener" title="Open this game in a new tab">New tab ↗</a>
+      <button id="fsBtn" type="button" title="Fullscreen">⛶ Fullscreen</button>
+      <button id="closePlayer" type="button" title="Close">✕ Close</button>
+    </div>
+  </div>
+  <div class="stage-wrap" id="stageWrap">
+    <div class="stage" id="stage"><p class="stage-loading" id="stageLoading"></p></div>
+  </div>
+  <p class="player-hint">Click inside the game first, then use your keyboard or mouse. If a game won't load here, try “New tab”.</p>
+  <div class="player-foot">
+    <!-- AD: In-game banner — Adsterra 468×60 -->
+    <div class="ad ad-player" role="complementary" aria-label="Advertisement">
+      <span class="ad-label">Advertisement</span>
+      <div class="ad-holder">
+        <script>
+          atOptions = { 'key' : '015e6dda85e4276d8c357b74eb283369', 'format' : 'iframe', 'height' : 60, 'width' : 468, 'params' : {} };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/015e6dda85e4276d8c357b74eb283369"></script>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Interstitial ad shown before a game launches -->
+<dialog id="interstitial" aria-label="Advertisement">
+  <p class="ad-label center">Advertisement</p>
+  <!-- AD: Pre-game interstitial — reuses the Adsterra 300×250 unit from the sidebar (same key) -->
+  <div class="interstitial-ad">
+    <span class="ad-brand">Sponsored</span>
+    <div class="ad-holder">
+      <script>
+        atOptions = { 'key' : '20482e380089788517bfd50c7d856cd4', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/20482e380089788517bfd50c7d856cd4"></script>
+    </div>
+  </div>
+  <p id="skipText" class="skip-text">Your game starts in 3…</p>
+  <button id="skipBtn" type="button" disabled>Play now ›</button>
+</dialog>
+
+<!-- Adsterra popunder / social-bar script (standalone snippet from the dashboard) -->
+<script data-cfasync="false" src="https://abscloud.org/1/864f096d6f6877d1dc6d2687266c70d6"></script>
+
+<script type="module" src="game.js"></script>
+</body>
+</html>
